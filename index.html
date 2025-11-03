@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversion Landing Page Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .demo-section {
+            margin: 2rem 0;
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+        }
+        .variant-a {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .variant-b {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .metric-card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Variant A Landing Page -->
+    <div id="variant-a" class="variant-a min-h-screen flex items-center justify-center text-white">
+        <div class="max-w-4xl mx-auto text-center px-8">
+            <h1 class="text-5xl font-bold mb-6">Transform Your Business</h1>
+            <p class="text-xl mb-8 opacity-90">Join thousands of companies already using our platform to increase productivity by 300%</p>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Start Free Trial
+                </button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Variant B Landing Page -->
+    <div id="variant-b" class="variant-b min-h-screen flex items-center justify-center text-white hidden">
+        <div class="max-w-4xl mx-auto text-center px-8">
+            <h1 class="text-5xl font-bold mb-6">Accelerate Your Growth</h1>
+            <p class="text-xl mb-8 opacity-90">Discover how our innovative solution helps businesses scale faster and smarter</p>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <button class="bg-white text-pink-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Get Started Today
+                </button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-pink-600 transition-colors">
+                    Watch Demo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- A/B Testing Dashboard -->
+    <div class="bg-white p-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">A/B Testing Dashboard</h2>
+                <p class="text-xl text-gray-600">Real-time analytics and conversion optimization</p>
+            </div>
+
+            <!-- Variant Toggle -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-gray-100 p-1 rounded-lg">
+                    <button id="show-variant-a" class="px-6 py-2 rounded-md bg-white text-gray-900 font-medium shadow-sm">
+                        Variant A
+                    </button>
+                    <button id="show-variant-b" class="px-6 py-2 rounded-md text-gray-600 font-medium">
+                        Variant B
+                    </button>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="metric-card text-center">
+                    <div class="text-2xl font-bold text-blue-600">45%</div>
+                    <div class="text-sm text-gray-600">Conversion Increase</div>
+                </div>
+                <div class="metric-card text-center">
+                    <div class="text-2xl font-bold text-green-600">2.1s</div>
+                    <div class="text-sm text-gray-600">Avg Load Time</div>
+                </div>
+                <div class="metric-card text-center">
+                    <div class="text-2xl font-bold text-purple-600">12</div>
+                    <div class="text-sm text-gray-600">Active Variants</div>
+                </div>
+                <div class="metric-card text-center">
+                    <div class="text-2xl font-bold text-orange-600">94%</div>
+                    <div class="text-sm text-gray-600">Confidence Level</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="metric-card">
+                    <h3 class="text-lg font-semibold mb-4">Conversion Rate by Variant</h3>
+                    <canvas id="conversionChart" width="400" height="200"></canvas>
+                </div>
+                <div class="metric-card">
+                    <h3 class="text-lg font-semibold mb-4">Traffic Distribution</h3>
+                    <canvas id="trafficChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Test Results -->
+            <div class="demo-section">
+                <h3 class="text-2xl font-semibold mb-4">A/B Test Results</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Variant</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Visitors</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Conversions</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rate</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Improvement</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Variant A</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">12,543</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1,256</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10.02%</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600">+2.1%</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Variant B</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">12,421</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1,341</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10.79%</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-bold">Winner</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="demo-section">
+                <h3 class="text-2xl font-semibold mb-4">Key Features</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-blue-600 text-2xl">📊</span>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2">Real-time Analytics</h4>
+                        <p class="text-gray-600">Monitor conversion rates and user behavior in real-time</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-green-600 text-2xl">🎯</span>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2">A/B Testing</h4>
+                        <p class="text-gray-600">Test multiple variants simultaneously with statistical significance</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-purple-600 text-2xl">🚀</span>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2">Performance Monitoring</h4>
+                        <p class="text-gray-600">Track page load speeds and user experience metrics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variant toggle functionality
+        const variantA = document.getElementById('variant-a');
+        const variantB = document.getElementById('variant-b');
+        const showVariantA = document.getElementById('show-variant-a');
+        const showVariantB = document.getElementById('show-variant-b');
+
+        showVariantA.addEventListener('click', () => {
+            variantA.classList.remove('hidden');
+            variantB.classList.add('hidden');
+            showVariantA.classList.add('bg-white', 'shadow-sm');
+            showVariantA.classList.remove('text-gray-600');
+            showVariantB.classList.remove('bg-white', 'shadow-sm');
+            showVariantB.classList.add('text-gray-600');
+        });
+
+        showVariantB.addEventListener('click', () => {
+            variantB.classList.remove('hidden');
+            variantA.classList.add('hidden');
+            showVariantB.classList.add('bg-white', 'shadow-sm');
+            showVariantB.classList.remove('text-gray-600');
+            showVariantA.classList.remove('bg-white', 'shadow-sm');
+            showVariantA.classList.add('text-gray-600');
+        });
+
+        // Charts
+        const conversionCtx = document.getElementById('conversionChart').getContext('2d');
+        new Chart(conversionCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Variant A', 'Variant B'],
+                datasets: [{
+                    label: 'Conversion Rate (%)',
+                    data: [10.02, 10.79],
+                    backgroundColor: ['#3b82f6', '#10b981'],
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 12
+                    }
+                }
+            }
+        });
+
+        const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+        new Chart(trafficCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Variant A', 'Variant B'],
+                datasets: [{
+                    data: [50.1, 49.9],
+                    backgroundColor: ['#3b82f6', '#10b981'],
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+</body>
+</html>
